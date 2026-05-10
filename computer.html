@@ -1,1086 +1,696 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<<<<<<< HEAD
-    <title>Ronazio Beach View Residency | Booking Portal</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --navy: #0c1c33;
-            --gold: #c9a84c;
-            --gold-light: #e8c97a;
-            --gold-pale: #f5ecd4;
-            --accent: #1a3560;
-            --text-dark: #1a1a2e;
-            --text-mid: #4a5568;
-            --border: #d4b896;
-        }
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ronazio Beach View Residency | Booking Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    :root {
+      --brand:      #0c1c33;
+      --brand-mid:  #1a3a5c;
+      --gold:       #c9a84c;
+      --gold-lt:    #e2c675;
+      --gold-dim:   rgba(201,168,76,0.2);
+      --accent:     #1a7abf;
+      --white:      #ffffff;
+      --bg:         #f0f4f8;
+      --border:     #d0dce8;
+      --text:       #2a3a4a;
+      --muted:      #667788;
+    }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 
-        body {
-            font-family: 'Open Sans', sans-serif;
-            background: linear-gradient(135deg, #0c1c33 0%, #1a3560 50%, #0c1c33 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 12px;
+    }
 
-        .page-title {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        .page-title h1 {
-            font-family: 'Playfair Display', serif;
-            color: var(--gold);
-            font-size: 28px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-        }
-        .page-title p {
-            color: rgba(201,168,76,0.6);
-            font-size: 11px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-top: 4px;
-        }
+    /* ── OUTER CONTAINER ── */
+    .container {
+      max-width: 1300px;
+      margin: auto;
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: 0 12px 40px rgba(12,28,51,0.12);
+      border-top: 8px solid var(--brand);
+      display: flex;
+      flex-direction: row;
+      gap: 0;
+      overflow: hidden;
+    }
 
-        .container {
-            max-width: 1280px;
-            background: #f8f5f0;
-            margin: auto;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
-            border-top: 8px solid var(--gold);
-            display: flex;
-            flex-direction: row;
-            gap: 0;
-        }
+    /* ── FORM SIDE ── */
+    .form-side {
+      flex: 1;
+      min-width: 420px;
+      padding: 28px 26px;
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      max-height: 98vh;
+    }
 
-        /* ===== FORM SIDE ===== */
-        .form-side {
-            flex: 1;
-            min-width: 420px;
-            background: white;
-            padding: 30px 25px;
-            border-right: 1px solid #e8e0d0;
-        }
+    .form-header {
+      text-align: center;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .form-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 20px;
+      color: var(--brand);
+      letter-spacing: .06em;
+      margin-bottom: 2px;
+    }
+    .form-header .brand-sub {
+      font-size: 9px;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .form-header .ver {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
 
-        .form-header {
-            text-align: center;
-            margin-bottom: 20px;
-            padding-bottom: 16px;
-            border-bottom: 2px solid var(--gold-pale);
-        }
-        .form-header h2 {
-            font-family: 'Playfair Display', serif;
-            color: var(--navy);
-            font-size: 20px;
-            letter-spacing: 2px;
-        }
-        .form-header p {
-            font-size: 11px;
-            color: var(--gold);
-            letter-spacing: 1px;
-            margin-top: 4px;
-            text-transform: uppercase;
-        }
+    .section-title {
+      background: linear-gradient(90deg, rgba(12,28,51,0.06), transparent);
+      padding: 7px 12px;
+      border-left: 4px solid var(--gold);
+      font-weight: 700;
+      color: var(--brand);
+      margin: 16px 0 10px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      border-radius: 0 4px 4px 0;
+    }
 
-        .section-title {
-            background: linear-gradient(90deg, var(--navy), var(--accent));
-            color: var(--gold);
-            padding: 7px 14px;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin: 16px 0 10px 0;
-            border-radius: 4px;
-        }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .span2 { grid-column: span 2; }
 
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    input, select, textarea {
+      padding: 9px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: 'Open Sans', sans-serif;
+      background: #fafcfe;
+      color: var(--text);
+      transition: border-color .25s, box-shadow .25s;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+    }
+    textarea { resize: vertical; min-height: 60px; }
 
-        .input-group {
-            display: flex;
-            flex-direction: column;
-        }
+    .btn-download {
+      width: 100%; margin-top: 22px;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-mid));
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      position: relative; overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .btn-download::before {
+      content: '';
+      position: absolute; inset:0;
+      background: linear-gradient(135deg, rgba(201,168,76,0.25), transparent);
+      transform: translateX(-100%);
+      transition: transform .4s;
+    }
+    .btn-download:hover::before { transform: translateX(0); }
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(12,28,51,0.3);
+    }
 
-        label {
-            font-size: 10px;
-            font-weight: 700;
-            color: var(--navy);
-            margin-bottom: 4px;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
+    /* ── PREVIEW SIDE ── */
+    .preview-side {
+      flex: 1.45;
+      background: #2c3e50;
+      padding: 24px 20px;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+      overflow-y: auto;
+      max-height: 98vh;
+    }
 
-        input, select, textarea {
-            padding: 9px 12px;
-            border: 1.5px solid #ddd0bc;
-            border-radius: 6px;
-            font-size: 13px;
-            font-family: 'Open Sans', sans-serif;
-            background: #fdfaf5;
-            color: var(--text-dark);
-            transition: border-color 0.2s;
-            outline: none;
-        }
-        input:focus, select:focus, textarea:focus {
-            border-color: var(--gold);
-            background: white;
-        }
+    /* ── PDF TEMPLATE (exact A4: 595×842px) ── */
+    #pdf-template {
+      width: 595px;
+      min-height: 842px;
+      background: var(--white);
+      position: relative;
+      left: -7px; /* Dragged an additional 1mm (approx -7px total) to the left */
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
 
-        textarea { resize: vertical; min-height: 60px; }
+    /* PDF HEADER */
+    .pdf-header {
+      background: var(--brand);
+      color: var(--white);
+      padding: 18px 20px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      width: 100%;
+    }
+    .pdf-header::after {
+      content: '';
+      position: absolute;
+      bottom: -6px; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-lt), var(--gold));
+    }
 
-        .btn-container { margin-top: 20px; }
-        .btn {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-            font-size: 13px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            background: linear-gradient(135deg, var(--navy), var(--accent));
-            color: var(--gold);
-            transition: all 0.3s;
-            border: 1px solid var(--gold);
-        }
-        .btn:hover {
-            background: linear-gradient(135deg, var(--gold), var(--gold-light));
-            color: var(--navy);
-        }
+    .h-logo {
+      position: absolute; left: 18px;
+      width: 58px; height: auto;
+    }
+    .h-center { text-align: center; }
+    .h-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 22px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1;
+    }
+    .h-sub {
+      font-size: 9px;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+    .h-addr {
+      font-size: 8.5px;
+      color: rgba(255,255,255,0.7);
+      margin-top: 5px;
+      line-height: 1.5;
+    }
+    .h-bid {
+      font-size: 9px;
+      color: var(--gold-lt);
+      font-weight: 700;
+      margin-top: 3px;
+      letter-spacing: .05em;
+    }
 
-        /* ===== PREVIEW SIDE ===== */
-        .preview-side {
-            flex: 1.5;
-            background: #2a2a2a;
-            padding: 30px;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            overflow-y: auto;
-            max-height: 92vh;
-        }
+    /* PDF BODY */
+    .pdf-body {
+      padding: 18px 26px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
 
-        /* ===== PDF TEMPLATE (A4: 595 x 842px) ===== */
-        #pdf-template {
-            width: 595px;
-            min-height: 842px;
-            background: white;
-            box-sizing: border-box;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            font-family: 'Open Sans', sans-serif;
-        }
+    /* Stay banner */
+    .stay-banner {
+      display: flex;
+      border: 1px solid #d8e8f0;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      background: #f5fafd;
+    }
+    .stay-col {
+      flex: 1;
+      padding: 10px 12px;
+      text-align: center;
+      border-right: 1px solid #d8e8f0;
+    }
+    .stay-col:last-child { border-right: none; }
+    .stay-col .slabel {
+      font-size: 8px;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+    .stay-col .sdate {
+      font-weight: 800;
+      font-size: 13px;
+      margin-top: 3px;
+      color: var(--brand);
+    }
+    .stay-col .stime {
+      font-size: 9.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .nights-col {
+      flex: 0.6;
+      padding: 10px 8px;
+      text-align: center;
+      background: var(--brand);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .nights-col .nnum {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--gold-lt);
+      line-height: 1;
+    }
+    .nights-col .nlabel {
+      font-size: 7.5px;
+      color: rgba(255,255,255,0.7);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-top: 2px;
+    }
 
-        /* PDF Header */
-        .pdf-header {
-            background: var(--navy);
-            padding: 18px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            border-bottom: 4px solid var(--gold);
-        }
-        .header-logo {
-            position: absolute;
-            left: 18px;
-            width: 60px;
-            height: auto;
-        }
-        .header-text-center {
-            text-align: center;
-        }
-        .pdf-brand {
-            font-family: 'Playfair Display', serif;
-            font-weight: 900;
-            font-size: 26px;
-            color: var(--gold);
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            margin: 0;
-            line-height: 1;
-        }
-        .pdf-sub-brand {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 9px;
-            color: rgba(201,168,76,0.8);
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin: 4px 0 2px;
-        }
-        .pdf-voucher-label {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 10px;
-            font-weight: 700;
-            color: white;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin: 6px 0 2px;
-            background: rgba(201,168,76,0.2);
-            display: inline-block;
-            padding: 2px 12px;
-            border: 1px solid rgba(201,168,76,0.4);
-        }
-        .pdf-address {
-            font-size: 8.5px;
-            color: rgba(255,255,255,0.65);
-            margin-top: 4px;
-            line-height: 1.5;
-        }
-        .pdf-booking-id {
-            position: absolute;
-            right: 16px;
-            top: 50%;
-            transform: translateY(-50%);
-            text-align: center;
-        }
-        .pdf-booking-id .id-label {
-            font-size: 8px;
-            color: rgba(201,168,76,0.7);
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-        .pdf-booking-id .id-value {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 900;
-            font-size: 13px;
-            color: var(--gold);
-            letter-spacing: 1px;
-        }
+    /* Info table */
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+    }
+    .info-table tr { border-bottom: 1px solid #eef2f6; }
+    .info-table tr:last-child { border-bottom: none; }
+    .info-table td { padding: 7px 2px; }
+    .lbl { color: var(--muted); font-weight: 600; font-size: 11.5px; }
+    .val { text-align: right; font-weight: 700; color: var(--brand); }
+    .val-accent { text-align: right; font-weight: 700; color: var(--accent); }
 
-        /* PDF Body */
-        .pdf-body {
-            padding: 18px 24px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
+    /* Billing box */
+    .billing-box {
+      background: #fffef5;
+      border: 2px dashed var(--gold);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 4px;
+    }
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      padding: 4px 0;
+      color: var(--text);
+    }
+    .bill-row.advance { color: #e67e22; }
+    .bill-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--brand);
+      border-top: 1px solid #e0dcc8;
+      margin-top: 6px;
+      padding-top: 7px;
+    }
 
-        /* Stay Banner */
-        .stay-banner {
-            display: flex;
-            border: 1.5px solid var(--border);
-            border-radius: 8px;
-            overflow: hidden;
-            margin-bottom: 14px;
-            background: var(--gold-pale);
-        }
-        .stay-box {
-            flex: 1;
-            padding: 10px;
-            text-align: center;
-        }
-        .stay-box + .stay-box {
-            border-left: 1.5px solid var(--border);
-        }
-        .stay-box-nights {
-            flex: 0.6;
-            border-left: 1.5px solid var(--border);
-            background: var(--navy);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 10px;
-        }
-        .stay-label {
-            font-size: 8px;
-            color: var(--text-mid);
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        .stay-date {
-            font-family: 'Playfair Display', serif;
-            font-weight: 700;
-            font-size: 15px;
-            color: var(--navy);
-            margin-top: 3px;
-        }
-        .stay-time {
-            font-size: 10px;
-            color: var(--text-mid);
-            margin-top: 2px;
-        }
-        .nights-num {
-            font-family: 'Playfair Display', serif;
-            font-size: 26px;
-            color: var(--gold);
-            line-height: 1;
-        }
-        .nights-label {
-            font-size: 9px;
-            color: rgba(201,168,76,0.7);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
+    /* Note */
+    .pdf-note {
+      margin-top: 13px;
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      border-left: 3px solid var(--gold);
+      padding-left: 10px;
+    }
 
-        /* Room highlight */
-        .room-highlight {
-            background: var(--navy);
-            color: var(--gold);
-            text-align: center;
-            padding: 8px;
-            font-family: 'Playfair Display', serif;
-            font-size: 13px;
-            letter-spacing: 2px;
-            margin-bottom: 14px;
-            border-radius: 4px;
-        }
+    /* Footer sign-off */
+    .pdf-signoff {
+      margin-top: auto;
+      padding-top: 18px;
+      text-align: center;
+    }
+    .pdf-signoff .sf-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 13px;
+      color: var(--brand);
+    }
+    .pdf-signoff .sf-sub {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .pdf-signoff .sf-wave {
+      font-size: 18px;
+      margin-top: 4px;
+      letter-spacing: .3em;
+    }
 
-        /* Info Table */
-        .info-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 12.5px;
-            margin-bottom: 12px;
-        }
-        .info-table tr {
-            border-bottom: 1px solid #f0e8dc;
-        }
-        .info-table tr:last-child { border-bottom: none; }
-        .info-table td {
-            padding: 7px 4px;
-        }
-        .label-text {
-            color: var(--text-mid);
-            font-weight: 600;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            width: 45%;
-        }
-        .value-text {
-            text-align: right;
-            font-weight: 700;
-            color: var(--text-dark);
-            font-size: 12.5px;
-        }
+    /* Gold bar footer */
+    .pdf-footer-bar {
+      height: 8px;
+      background: linear-gradient(90deg, var(--brand), var(--gold), var(--brand));
+      margin-top: 14px;
+    }
 
-        /* Divider */
-        .gold-divider {
-            width: 100%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--gold), transparent);
-            margin: 8px 0;
-        }
-
-        /* Billing Box */
-        .billing-box {
-            background: var(--gold-pale);
-            border: 1.5px solid var(--border);
-            border-radius: 8px;
-            padding: 14px 16px;
-            margin-top: 4px;
-        }
-        .billing-row {
-            display: flex;
-            justify-content: space-between;
-            font-size: 12px;
-            margin-bottom: 6px;
-            color: var(--text-mid);
-        }
-        .billing-row.advance {
-            color: #c0392b;
-        }
-        .billing-total {
-            display: flex;
-            justify-content: space-between;
-            border-top: 1.5px solid var(--border);
-            padding-top: 10px;
-            margin-top: 4px;
-            font-family: 'Playfair Display', serif;
-            font-size: 20px;
-            color: var(--navy);
-            font-weight: 700;
-        }
-
-        /* Note */
-        .pdf-note {
-            margin-top: 12px;
-            font-size: 10px;
-            color: var(--text-mid);
-            line-height: 1.5;
-            border-left: 3px solid var(--gold);
-            padding-left: 10px;
-        }
-
-        /* Footer */
-        .pdf-footer-msg {
-            margin-top: auto;
-            padding-top: 16px;
-            text-align: center;
-        }
-        .pdf-footer-msg p:first-child {
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
-            color: var(--navy);
-            font-size: 14px;
-        }
-        .pdf-footer-msg p:last-child {
-            font-size: 10px;
-            color: var(--text-mid);
-            margin-top: 3px;
-        }
-
-        .pdf-footer-bar {
-            background: var(--navy);
-            height: 10px;
-            width: 100%;
-            border-top: 3px solid var(--gold);
-        }
-
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 960px) {
-            .container { flex-direction: column; }
-            .form-side { min-width: 100%; border-right: none; border-bottom: 1px solid #e8e0d0; }
-            .preview-side {
-                max-height: none;
-                padding: 20px 10px;
-                overflow-x: auto;
-            }
-            #pdf-template {
-                transform: scale(0.58);
-                transform-origin: top center;
-                margin-bottom: -350px;
-            }
-        }
-=======
-    <title>Rainbow Residency | Booking Portal</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        :root { --residency-blue: #2fbdf5; }
-        body { font-family: 'Open Sans', sans-serif; background: #f4f7f6; margin: 0; padding: 10px; }
-        
-        .container { 
-            max-width: 1250px; 
-            background: white; 
-            margin: auto; 
-            padding: 20px; 
-            border-radius: 15px; 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
-            border-top: 10px solid var(--residency-blue); 
-            display: flex; 
-            flex-direction: row; 
-            gap: 20px; 
-        }
-
-        @media (max-width: 900px) {
-            .container { flex-direction: column; padding: 15px; }
-            .preview-side { min-height: 600px; padding: 10px !important; }
-            #pdf-template { transform: scale(0.6); transform-origin: top center; }
-            .form-side { min-width: 100% !important; }
-        }
-
-        .form-side { flex: 1; min-width: 450px; }
-        .form-header { text-align: center; margin-bottom: 15px; }
-        .form-header h2 { color: var(--residency-blue); margin: 0; font-family: 'Montserrat', sans-serif; font-size: 22px; }
-        .section-title { background: #eefbff; padding: 8px 12px; border-left: 5px solid var(--residency-blue); font-weight: bold; color: #007ea7; margin: 15px 0 10px 0; font-size: 11px; text-transform: uppercase; }
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .input-group { display: flex; flex-direction: column; }
-        label { font-size: 10px; font-weight: bold; color: #555; margin-bottom: 4px; }
-        input, select, textarea { padding: 10px; border: 1px solid #cce5ff; border-radius: 6px; font-size: 14px; background: #fafcfe; }
-        
-        .btn-container { margin-top: 20px; text-align: center; }
-        .btn { padding: 14px 30px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; color: white; text-transform: uppercase; font-size: 13px; background: var(--residency-blue); width: 100%; transition: 0.3s; }
-
-        .preview-side { 
-            flex: 1.4; 
-            background: #34495e; 
-            padding: 30px; 
-            border-radius: 12px; 
-            display: flex; 
-            justify-content: center; 
-            overflow-x: hidden; 
-            overflow-y: auto; 
-            max-height: 90vh; 
-        }
-        
-        #pdf-template { 
-            width: 595px; 
-            min-height: 842px; 
-            background: white; 
-            margin: 0; 
-            padding: 0; 
-            box-sizing: border-box; 
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            margin-left: -8px; 
-        }
-        
-        .pdf-header { 
-            background-color: var(--residency-blue) !important; 
-            color: white !important; 
-            padding: 15px; 
-            width: 100%; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center;
-            box-sizing: border-box;
-        }
-        
-        .header-logo { position: absolute; left: 20px; width: 65px; height: auto; }
-        .header-text-center { text-align: center; width: 85%; }
-        .unique-font { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 24px; letter-spacing: 1px; margin: 0; text-transform: uppercase; }
-        .sub-ticket { margin: 2px 0; font-size: 11px; font-weight: bold; opacity: 0.9; text-transform: uppercase; }
-        .address-text { font-size: 9px; line-height: 1.4; margin-top: 5px; font-weight: normal; }
-
-        .pdf-body { padding: 20px 30px; flex: 1; box-sizing: border-box; display: flex; flex-direction: column; }
-        .stay-banner { display: flex; background: #f0faff; border: 1px solid #d1ecf1; margin-bottom: 15px; width: 100%; }
-        .stay-box { flex: 1; padding: 10px; text-align: center; border-right: 1px solid #d1ecf1; }
-        
-        .info-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 10px; }
-        .info-table td { padding: 8px 0; border-bottom: 1px solid #f1f1f1; }
-        .label-text { color: #666; font-weight: 600; }
-        .value-text { text-align: right; font-weight: 700; color: #333; }
-        
-        .billing-box { background: #fffdf2; border: 2px dashed var(--residency-blue); padding: 12px; border-radius: 8px; margin-top: 5px; }
-        .total-row { border-top: 1px solid #e1e1e1; margin-top: 5px; padding-top: 8px; font-size: 20px; color: var(--residency-blue); font-weight: bold; display: flex; justify-content: space-between; }
->>>>>>> 117e5b916a8b835f2529f8bbb9379cdbe90bbf20
-    </style>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .container { flex-direction: column; }
+      .form-side { min-width: 100%; border-right: none; border-bottom: 1px solid var(--border); max-height: none; }
+      .preview-side { max-height: none; padding: 20px 10px; }
+      #pdf-template { transform: scale(0.62); transform-origin: top center; left: 0; }
+      .preview-side { min-height: 560px; }
+    }
+    @media (max-width: 480px) {
+      #pdf-template { transform: scale(0.48); transform-origin: top center; left: 0; }
+      .preview-side { min-height: 430px; }
+    }
+  </style>
 </head>
 <body>
 
-<<<<<<< HEAD
-<div class="page-title">
-    <h1>Ronazio Beach View Residency</h1>
-    <p>Booking Management Portal</p>
-</div>
-
 <div class="container">
-    <!-- FORM SIDE -->
-    <div class="form-side">
-        <div class="form-header">
-            <h2>BOOKING PORTAL</h2>
-            <p>Admin Dashboard &nbsp;|&nbsp; v1.0</p>
-        </div>
 
-        <div class="section-title">🔖 Booking Details</div>
-        <div class="form-grid">
-            <div class="input-group">
-                <label>Booking ID</label>
-                <input type="text" id="bookingIDInput">
-            </div>
-            <div class="input-group">
-                <label>Booking Mode</label>
-                <input type="text" id="bookingMode" value="Direct Call">
-            </div>
-        </div>
-
-        <div class="section-title">👤 Guest Details</div>
-        <div class="form-grid">
-            <div class="input-group">
-                <label>Booking Name</label>
-                <input type="text" id="guestName" placeholder="Full Name">
-            </div>
-            <div class="input-group">
-                <label>Guest Phone</label>
-                <input type="text" id="guestPhone" placeholder="+91 95975 62331">
-            </div>
-            <div class="input-group">
-                <label>Occupancy</label>
-                <input type="text" id="guestCount" placeholder="e.g. 2 Adults, 1 Child">
-            </div>
-            <div class="input-group">
-                <label>Guest Location</label>
-                <input type="text" id="guestLoc" placeholder="City, State">
-            </div>
-            <div class="input-group">
-                <label>No. of Nights</label>
-                <input type="number" id="nights" value="1" min="1">
-            </div>
-        </div>
-
-        <div class="section-title">🏨 Stay & Timings</div>
-        <div class="form-grid">
-            <div class="input-group">
-                <label>Staying In</label>
-                <select id="stayType">
-                    <option value="Deluxe Double Room">Deluxe Double Room</option>
-                    <option value="Deluxe Sea View">Deluxe Sea View</option>
-                    <option value="Deluxe Room With Balcony">Deluxe Room With Balcony</option>
-                    <option value="Family Room">Family Room</option>
-                    <option value="Family Room With Balcony">Family Room With Balcony</option>
-                </select>
-            </div>
-            <div class="input-group">
-                <label>Check-In Date</label>
-                <input type="date" id="checkInDate">
-            </div>
-            <div class="input-group">
-                <label>Check-In Timing</label>
-                <input type="text" id="checkInTime" value="After 12:00 PM">
-            </div>
-            <div class="input-group">
-                <label>Check-Out Date</label>
-                <input type="date" id="checkOutDate">
-            </div>
-            <div class="input-group">
-                <label>Check-Out Timing</label>
-                <input type="text" id="checkOutTime" value="Before 11:00 AM">
-            </div>
-        </div>
-
-        <div class="section-title">💳 Payment & Notes</div>
-        <div class="form-grid">
-            <div class="input-group">
-                <label>Total Amount (₹)</label>
-                <input type="number" id="totalAmt" placeholder="0">
-            </div>
-            <div class="input-group">
-                <label>Advance Paid (₹)</label>
-                <input type="number" id="advanceAmt" value="0">
-            </div>
-            <div class="input-group" style="grid-column: span 2;">
-                <label>Special Note</label>
-                <textarea id="specialNote">Any extra guest and extra timing charges applicable.</textarea>
-            </div>
-        </div>
-
-        <div class="btn-container">
-            <button type="button" onclick="generatePDF()" class="btn">⬇ Download PDF Voucher</button>
-        </div>
+  <!-- ══ FORM SIDE ══ -->
+  <div class="form-side">
+    <div class="form-header">
+      <h2>RONAZIO</h2>
+      <div class="brand-sub">Beach View Residency</div>
+      <div class="ver">Admin Dashboard — Booking Portal</div>
     </div>
 
-    <!-- PREVIEW SIDE -->
-    <div class="preview-side">
-        <div id="pdf-template">
+    <form id="bookingForm" autocomplete="off">
 
-            <!-- HEADER -->
-            <div class="pdf-header">
-                <img src="image/logo.png" class="header-logo" alt="Logo" onerror="this.style.display='none'">
-                <div class="header-text-center">
-                    <h1 class="pdf-brand">RONAZIO</h1>
-                    <p class="pdf-sub-brand">Beach View Residency</p>
-                    <div class="pdf-voucher-label">Booking Confirmation Voucher</div>
-                    <div class="pdf-address">
-                        Ronazio Beach, Puducherry &nbsp;|&nbsp; +91 95975 62331<br>
-                        ronazioresidency@gmail.com
-                    </div>
-                </div>
-                <div class="pdf-booking-id">
-                    <div class="id-label">Booking ID</div>
-                    <div class="id-value" id="p-id">RR000001</div>
-                </div>
-            </div>
-
-            <!-- BODY -->
-            <div class="pdf-body">
-
-                <!-- Stay Banner -->
-                <div class="stay-banner">
-                    <div class="stay-box">
-                        <div class="stay-label">Check-In</div>
-                        <div class="stay-date" id="p-checkin">—</div>
-                        <div class="stay-time" id="p-checkin-t">After 12:00 PM</div>
-                    </div>
-                    <div class="stay-box">
-                        <div class="stay-label">Check-Out</div>
-                        <div class="stay-date" id="p-checkout">—</div>
-                        <div class="stay-time" id="p-checkout-t">Before 11:00 AM</div>
-                    </div>
-                    <div class="stay-box-nights">
-                        <div class="nights-num" id="p-nights-big">1</div>
-                        <div class="nights-label">Night(s)</div>
-                    </div>
-                </div>
-
-                <!-- Room Highlight -->
-                <div class="room-highlight" id="p-room-highlight">Deluxe Non AC Room</div>
-
-                <!-- Info Table -->
-                <table class="info-table">
-                    <tr>
-                        <td class="label-text">Guest Name</td>
-                        <td class="value-text" id="p-name">—</td>
-                    </tr>
-                    <tr>
-                        <td class="label-text">Phone</td>
-                        <td class="value-text" id="p-phone">—</td>
-                    </tr>
-                    <tr>
-                        <td class="label-text">Location</td>
-                        <td class="value-text" id="p-loc">—</td>
-                    </tr>
-                    <tr>
-                        <td class="label-text">Occupancy</td>
-                        <td class="value-text" id="p-occ">—</td>
-                    </tr>
-                    <tr>
-                        <td class="label-text">Booking Mode</td>
-                        <td class="value-text" id="p-mode">—</td>
-                    </tr>
-                </table>
-
-                <div class="gold-divider"></div>
-
-                <!-- Billing -->
-                <div class="billing-box">
-                    <div class="billing-row">
-                        <span>Total Amount</span>
-                        <span id="p-total">₹ 0</span>
-                    </div>
-                    <div class="billing-row advance" id="advance-row">
-                        <span>Advance Paid</span>
-                        <span id="p-advance">₹ 0</span>
-                    </div>
-                    <div class="billing-total">
-                        <span id="p-balance-label">Balance to Pay</span>
-                        <span id="p-balance">₹ 0</span>
-                    </div>
-                </div>
-
-                <!-- Note -->
-                <div class="pdf-note">
-                    <strong>Note:</strong> <span id="p-note">Any extra guest and extra timing charges applicable.</span>
-                </div>
-
-                <!-- Footer Message -->
-                <div class="pdf-footer-msg">
-                    <p>🌊 Thank you for choosing Ronazio Beach View Residency 🌊</p>
-                    <p>We look forward to welcoming you. Have a wonderful stay!</p>
-                </div>
-            </div>
-
-            <div class="pdf-footer-bar"></div>
-=======
-<div class="container">
-    <div class="form-side">
-        <div class="form-header">
-            <h2>RAINBOW RESIDENCY</h2>
-            <p style="font-size: 11px; color: #888;">Admin Dashboard v5.3</p>
+      <div class="section-title">Booking Details</div>
+      <div class="form-grid">
+        <div class="input-group">
+          <label>Booking ID</label>
+          <input type="text" id="bookingIDInput" readonly/>
         </div>
-        
-        <form id="bookingForm">
-            <div class="section-title">Booking Details</div>
-            <div class="form-grid">
-                <div class="input-group"><label>Booking ID</label><input type="text" id="bookingIDInput"></div>
-                <div class="input-group"><label>Booking Mode</label><input type="text" id="bookingMode" value="Direct Call"></div>
-            </div>
-
-            <div class="section-title">Guest Details</div>
-            <div class="form-grid">
-                <div class="input-group"><label>Booking Name</label><input type="text" id="guestName" placeholder="Name"></div>
-                <div class="input-group"><label>Guest Phone</label><input type="text" id="guestPhone" placeholder="+91"></div>
-                <div class="input-group"><label>Occupancy</label><input type="text" id="guestCount" placeholder="e.g. 7 adults"></div>
-                <div class="input-group"><label>Guest Location</label><input type="text" id="guestLoc" placeholder="City Name"></div>
-                <div class="input-group"><label>No. of Nights</label><input type="number" id="nights" value="1"></div>
-            </div>
-
-            <div class="section-title">Stay & Timings</div>
-            <div class="form-grid">
-                <div class="input-group">
-                    <label>Staying In</label>
-                    <select id="stayType">
-                        <option value="Deluxe Non AC Room" selected>Deluxe Non AC Room</option>
-                        <option value="Deluxe AC Room" selected>Deluxe AC Room</option>
-                        <option value="Deluxe Sea View Room" selected>Deluxe Sea View Room</option>
-                        <option value="Private Suite Room" selected>Private Suite Room</option>
-                    </select>
-                </div>
-                <div class="input-group"><label>Check-In Date</label><input type="date" id="checkInDate"></div>
-                <div class="input-group"><label>Check-In Timing</label><input type="text" id="checkInTime" value="After 12:00 PM"></div>
-                <div class="input-group"><label>Check-Out Date</label><input type="date" id="checkOutDate"></div>
-                <div class="input-group"><label>Check-Out Timing</label><input type="text" id="checkOutTime" value="Before 11:00 AM"></div>
-            </div>
-
-            <div class="section-title">Payment & Notes</div>
-            <div class="form-grid">
-                <div class="input-group"><label>Total Amount (₹)</label><input type="number" id="totalAmt" placeholder="0"></div>
-                <div class="input-group"><label>Advance (₹)</label><input type="number" id="advanceAmt" value="0"></div>
-                <div class="input-group" style="grid-column: span 2;"><label>Special Note</label><textarea id="specialNote">Any extra guest and extra timing charges applicable.</textarea></div>
-            </div>
-
-            <div class="btn-container">
-                <button type="button" onclick="generatePDF()" class="btn">Download PDF Ticket</button>
-            </div>
-        </form>
-    </div>
-
-    <div class="preview-side">
-        <div id="pdf-template">
-            <div class="pdf-header">
-                <img src="image/logo.png" class="header-logo" alt="LOGO" onerror="this.style.visibility='hidden'">
-                <div class="header-text-center">
-                    <h1 class="unique-font">RAINBOW RESIDENCY</h1>
-                    <p class="sub-ticket">Booking Confirmation Voucher</p>
-                    <div class="address-text">
-                        No 1, Kannaiaya Nagar, Bommaiyarplayam, Kottakuppam, TN 605104<br>
-                        93613 37977 <br>
-                        <strong>Booking ID: <span id="p-id">RR000000</span></strong>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="pdf-body">
-                <div class="stay-banner">
-                    <div class="stay-box">
-                        <div style="font-size: 9px; color: #777; font-weight: bold; text-transform: uppercase;">Check-In</div>
-                        <div id="p-checkin" style="font-weight: bold; font-size: 13px; margin-top: 4px; color: #d63031;">-</div>
-                        <div id="p-checkin-t" style="font-size: 10px; color: #555;">-</div>
-                    </div>
-                    <div class="stay-box" style="border:none;">
-                        <div style="font-size: 9px; color: #777; font-weight: bold; text-transform: uppercase;">Check-Out</div>
-                        <div id="p-checkout" style="font-weight: bold; font-size: 13px; margin-top: 4px; color: #d63031;">-</div>
-                        <div id="p-checkout-t" style="font-size: 10px; color: #555;">-</div>
-                    </div>
-                </div>
-
-                <table class="info-table">
-                    <tr><td class="label-text">Booking Name</td><td class="value-text" id="p-name">-</td></tr>
-                    <tr><td class="label-text">Phone</td><td class="value-text" id="p-phone">-</td></tr>
-                    <tr><td class="label-text">Guest Location</td><td class="value-text" id="p-loc">-</td></tr>
-                    <tr><td class="label-text">Occupancy</td><td class="value-text" id="p-occ">-</td></tr>
-                    <tr><td class="label-text">Staying In</td><td class="value-text" id="p-stay" style="color: #007ea7;">-</td></tr>
-                    <tr><td class="label-text">Booking Mode</td><td class="value-text" id="p-mode">-</td></tr>
-                    <tr><td class="label-text">No. of Nights</td><td class="value-text" id="p-nights">-</td></tr>
-                </table>
-
-                <div class="billing-box">
-                    <div style="display:flex; justify-content: space-between; font-size: 13px; margin-bottom:5px;"><span>Total Amount</span><span id="p-total">₹ 0</span></div>
-                    <div id="advance-row" style="display:flex; justify-content: space-between; font-size: 13px; color: #e67e22; margin-bottom:5px;">
-                        <span>Advance Paid</span><span id="p-advance">₹ 0</span>
-                    </div>
-                    <div class="total-row">
-                        <span id="p-balance-label">Balance to Pay</span><span id="p-balance">₹ 0</span>
-                    </div>
-                </div>
-
-                <div style="margin-top: 15px; font-size: 11px; color: #666; line-height: 1.4; border-left: 3px solid var(--residency-blue); padding-left: 10px;">
-                    <strong>Note:</strong> <span id="p-note">-</span>
-                </div>
-
-                <div style="margin-top: auto; padding-top: 20px; text-align: center;">
-                    <p style="font-family: 'Georgia', serif; font-style: italic; color: var(--residency-blue); font-size: 16px; margin: 0;">🌈 Thanks for choosing Rainbow Residency 🌈</p>
-                    <p style="color: #888; font-size: 11px; margin-top: 4px;">Have a pleasant stay!</p>
-                </div>
-            </div>
-            <div style="background: var(--residency-blue); height: 10px; width: 100%;"></div>
->>>>>>> 117e5b916a8b835f2529f8bbb9379cdbe90bbf20
+        <div class="input-group">
+          <label>Booking Mode</label>
+          <input type="text" id="bookingMode" value="Direct Call"/>
         </div>
-    </div>
-</div>
+      </div>
+
+      <div class="section-title">Guest Details</div>
+      <div class="form-grid">
+        <div class="input-group">
+          <label>Booking Name</label>
+          <input type="text" id="guestName" placeholder="Full name"/>
+        </div>
+        <div class="input-group">
+          <label>Guest Phone</label>
+          <input type="text" id="guestPhone" placeholder="+91 XXXXX XXXXX"/>
+        </div>
+        <div class="input-group">
+          <label>Occupancy</label>
+          <input type="text" id="guestCount" placeholder="e.g. 2 Adults, 1 Child"/>
+        </div>
+        <div class="input-group">
+          <label>Guest Location</label>
+          <input type="text" id="guestLoc" placeholder="City / State"/>
+        </div>
+        <div class="input-group">
+          <label>No. of Nights</label>
+          <input type="number" id="nights" value="1" min="1"/>
+        </div>
+      </div>
+
+      <div class="section-title">Stay &amp; Timings</div>
+      <div class="form-grid">
+        <div class="input-group span2">
+          <label>Room Type</label>
+          <select id="stayType">
+            <option>deluxe double room</option>
+            <option>deluxe double with balcony room</option>
+            <option>deluxe Seav View room</option>
+            <option>deluxe double with balcony</option>
+            <option>Family room</option>
+            <option>Family room With Balcony</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Check-In Date</label>
+          <input type="date" id="checkInDate"/>
+        </div>
+        <div class="input-group">
+          <label>Check-In Time</label>
+          <input type="text" id="checkInTime" value="After 12:00 PM"/>
+        </div>
+        <div class="input-group">
+          <label>Check-Out Date</label>
+          <input type="date" id="checkOutDate"/>
+        </div>
+        <div class="input-group">
+          <label>Check-Out Time</label>
+          <input type="text" id="checkOutTime" value="Before 11:00 AM"/>
+        </div>
+      </div>
+
+      <div class="section-title">Payment &amp; Notes</div>
+      <div class="form-grid">
+        <div class="input-group">
+          <label>Total Amount (₹)</label>
+          <input type="number" id="totalAmt" placeholder="0"/>
+        </div>
+        <div class="input-group">
+          <label>Advance Paid (₹)</label>
+          <input type="number" id="advanceAmt" value="0"/>
+        </div>
+        <div class="input-group span2">
+          <label>Special Note</label>
+          <textarea id="specialNote">Any extra guest and extra timing charges applicable.</textarea>
+        </div>
+      </div>
+
+      <button type="button" class="btn-download" onclick="generatePDF()">
+        ⬇ &nbsp; Download PDF Voucher
+      </button>
+
+    </form>
+  </div>
+
+  <!-- ══ PREVIEW SIDE ══ -->
+  <div class="preview-side">
+    <div id="pdf-template">
+
+      <!-- HEADER -->
+      <div class="pdf-header">
+        <img src="image/logo.png" class="h-logo" alt="Logo" onerror="this.style.visibility='hidden'"/>
+        <div class="h-center">
+          <div class="h-name">RONAZIO</div>
+          <div class="h-sub">Beach View Residency</div>
+          <div class="h-addr">
+            Booking Confirmation Voucher<br/>
+            93613 37977
+          </div>
+          <div class="h-bid">Booking ID: <span id="p-id">RBV000001</span></div>
+        </div>
+      </div>
+
+      <!-- BODY -->
+      <div class="pdf-body">
+
+        <!-- Stay banner -->
+        <div class="stay-banner">
+          <div class="stay-col">
+            <div class="slabel">Check-In</div>
+            <div class="sdate" id="p-checkin">—</div>
+            <div class="stime" id="p-checkin-t">—</div>
+          </div>
+          <div class="nights-col">
+            <div class="nnum" id="p-nights-num">1</div>
+            <div class="nlabel">Night(s)</div>
+          </div>
+          <div class="stay-col">
+            <div class="slabel">Check-Out</div>
+            <div class="sdate" id="p-checkout">—</div>
+            <div class="stime" id="p-checkout-t">—</div>
+          </div>
+        </div>
+
+        <!-- Info table -->
+        <table class="info-table">
+          <tr><td class="lbl">Booking Name</td><td class="val" id="p-name">—</td></tr>
+          <tr><td class="lbl">Phone Number</td><td class="val" id="p-phone">—</td></tr>
+          <tr><td class="lbl">Guest Location</td><td class="val" id="p-loc">—</td></tr>
+          <tr><td class="lbl">Occupancy</td><td class="val" id="p-occ">—</td></tr>
+          <tr><td class="lbl">Room Type</td><td class="val-accent" id="p-stay">—</td></tr>
+          <tr><td class="lbl">Booking Mode</td><td class="val" id="p-mode">—</td></tr>
+          <tr><td class="lbl">Duration</td><td class="val" id="p-nights">—</td></tr>
+        </table>
+
+        <!-- Billing -->
+        <div class="billing-box">
+          <div class="bill-row">
+            <span>Total Amount</span>
+            <span id="p-total">₹ 0</span>
+          </div>
+          <div class="bill-row advance" id="advance-row">
+            <span>Advance Paid</span>
+            <span id="p-advance">₹ 0</span>
+          </div>
+          <div class="bill-total">
+            <span id="p-balance-label">Balance to Pay</span>
+            <span id="p-balance">₹ 0</span>
+          </div>
+        </div>
+
+        <!-- Note -->
+        <div class="pdf-note">
+          <strong>Note:</strong> <span id="p-note">—</span>
+        </div>
+
+        <!-- Sign-off -->
+        <div class="pdf-signoff">
+          <div class="sf-wave">🌊 🏖️ 🌊</div>
+          <div class="sf-text">Thank you for choosing Ronazio Beach View Residency</div>
+          <div class="sf-sub">We wish you a wonderful coastal stay!</div>
+        </div>
+
+      </div><!-- /pdf-body -->
+
+      <div class="pdf-footer-bar"></div>
+
+    </div><!-- /pdf-template -->
+  </div>
+
+</div><!-- /container -->
 
 <script>
-<<<<<<< HEAD
-    function setNextBookingID() {
-        let currentID = localStorage.getItem('ronazio_lastBookingID') || 0;
-        currentID = parseInt(currentID);
-        const formatted = "RR" + (currentID + 1).toString().padStart(6, '0');
-        document.getElementById('bookingIDInput').value = formatted;
-        document.getElementById('p-id').innerText = formatted;
+  // ── Booking ID ──
+  function setNextID() {
+    let n = parseInt(localStorage.getItem('ronazioLastID') || 0);
+    const id = 'RBV' + String(n + 1).padStart(6, '0');
+    document.getElementById('bookingIDInput').value = id;
+    document.getElementById('p-id').innerText = id;
+  }
+
+  function bumpID() {
+    const raw = document.getElementById('bookingIDInput').value;
+    const n = parseInt(raw.replace('RBV',''));
+    if (!isNaN(n)) localStorage.setItem('ronazioLastID', n);
+  }
+
+  // ── Live Preview ──
+  function updatePreview() {
+    const g = id => document.getElementById(id);
+
+    g('p-id').innerText    = g('bookingIDInput').value || 'RBV000001';
+    g('p-name').innerText  = g('guestName').value  || '—';
+    g('p-phone').innerText = g('guestPhone').value || '—';
+    g('p-loc').innerText   = g('guestLoc').value   || '—';
+    g('p-occ').innerText   = g('guestCount').value || '—';
+    g('p-stay').innerText  = g('stayType').value   || '—';
+    g('p-mode').innerText  = g('bookingMode').value|| '—';
+
+    const nights = g('nights').value || '1';
+    g('p-nights').innerText     = nights + (nights == 1 ? ' Night' : ' Nights');
+    g('p-nights-num').innerText = nights;
+
+    const cin  = g('checkInDate').value;
+    const cout = g('checkOutDate').value;
+    const fmt  = d => d ? d.split('-').reverse().join('/') : '—';
+    g('p-checkin').innerText    = fmt(cin);
+    g('p-checkout').innerText   = fmt(cout);
+    g('p-checkin-t').innerText  = g('checkInTime').value  || '—';
+    g('p-checkout-t').innerText = g('checkOutTime').value || '—';
+    g('p-note').innerText       = g('specialNote').value  || '—';
+
+    const total   = parseFloat(g('totalAmt').value)   || 0;
+    const advance = parseFloat(g('advanceAmt').value)  || 0;
+    const balance = total - advance;
+
+    g('p-total').innerText = '₹ ' + total.toLocaleString('en-IN');
+
+    const advRow  = g('advance-row');
+    const balLbl  = g('p-balance-label');
+    const balVal  = g('p-balance');
+
+    if (advance === 0 && total > 0) {
+      advRow.style.display = 'none';
+      balLbl.innerText = 'Full Payment Received';
+      balLbl.style.color = '#27ae60';
+      balVal.innerText = '✓ Paid';
+      balVal.style.color = '#27ae60';
+    } else {
+      advRow.style.display = 'flex';
+      g('p-advance').innerText = '₹ ' + advance.toLocaleString('en-IN');
+      balLbl.innerText = 'Balance to Pay';
+      balLbl.style.color = 'var(--brand)';
+      balVal.innerText = '₹ ' + balance.toLocaleString('en-IN');
+      balVal.style.color = 'var(--brand)';
     }
+  }
 
-    function incrementBookingID() {
-        let inputID = document.getElementById('bookingIDInput').value;
-        let numericPart = parseInt(inputID.replace("RR", ""));
-        if (!isNaN(numericPart)) {
-            localStorage.setItem('ronazio_lastBookingID', numericPart);
-        }
-    }
+  // ── PDF Generation ──
+  function generatePDF() {
+    updatePreview();
+    const el = document.getElementById('pdf-template');
+    window.scrollTo(0, 0);
 
-    function formatDate(val) {
-        if (!val) return "—";
-        return val.split('-').reverse().join('/');
-    }
-
-    function updatePreview() {
-        document.getElementById('p-id').innerText = document.getElementById('bookingIDInput').value || "RR000001";
-
-        document.getElementById('p-name').innerText = document.getElementById('guestName').value || "—";
-        document.getElementById('p-phone').innerText = document.getElementById('guestPhone').value || "—";
-        document.getElementById('p-loc').innerText = document.getElementById('guestLoc').value || "—";
-        document.getElementById('p-occ').innerText = document.getElementById('guestCount').value || "—";
-        document.getElementById('p-mode').innerText = document.getElementById('bookingMode').value || "—";
-
-        const nights = document.getElementById('nights').value || "1";
-        document.getElementById('p-nights-big').innerText = nights;
-
-        const stayType = document.getElementById('stayType').value;
-        document.getElementById('p-room-highlight').innerText = stayType;
-
-        document.getElementById('p-checkin').innerText = formatDate(document.getElementById('checkInDate').value);
-        document.getElementById('p-checkout').innerText = formatDate(document.getElementById('checkOutDate').value);
-        document.getElementById('p-checkin-t').innerText = document.getElementById('checkInTime').value;
-        document.getElementById('p-checkout-t').innerText = document.getElementById('checkOutTime').value;
-
-        document.getElementById('p-note').innerText = document.getElementById('specialNote').value || "—";
-=======
-    // Sequential ID logic
-    function setNextBookingID() {
-        let currentID = localStorage.getItem('lastBookingID') || 0;
-        currentID = parseInt(currentID);
-        const formattedID = "RR" + (currentID + 1).toString().padStart(6, '0');
-        document.getElementById('bookingIDInput').value = formattedID;
-        document.getElementById('p-id').innerText = formattedID;
-    }
-
-    function incrementBookingID() {
-        // We take whatever is currently in the input field to decide if we need to update storage
-        let inputID = document.getElementById('bookingIDInput').value;
-        let numericPart = parseInt(inputID.replace("RR", ""));
-        if(!isNaN(numericPart)) {
-            localStorage.setItem('lastBookingID', numericPart);
-        }
-    }
-
-    function updatePreview() {
-        // Sync ID from Dashboard Input to Preview
-        document.getElementById('p-id').innerText = document.getElementById('bookingIDInput').value || "RR000000";
-
-        document.getElementById('p-name').innerText = document.getElementById('guestName').value || "-";
-        document.getElementById('p-phone').innerText = document.getElementById('guestPhone').value || "-";
-        document.getElementById('p-loc').innerText = document.getElementById('guestLoc').value || "-";
-        document.getElementById('p-occ').innerText = document.getElementById('guestCount').value || "-";
-        document.getElementById('p-stay').innerText = document.getElementById('stayType').value || "-";
-        document.getElementById('p-mode').innerText = document.getElementById('bookingMode').value || "-";
-        document.getElementById('p-nights').innerText = document.getElementById('nights').value || "-";
-        
-        const cin = document.getElementById('checkInDate').value;
-        const cout = document.getElementById('checkOutDate').value;
-        document.getElementById('p-checkin').innerText = cin ? cin.split('-').reverse().join('/') : "-";
-        document.getElementById('p-checkout').innerText = cout ? cout.split('-').reverse().join('/') : "-";
-        
-        document.getElementById('p-checkin-t').innerText = document.getElementById('checkInTime').value;
-        document.getElementById('p-checkout-t').innerText = document.getElementById('checkOutTime').value;
-        document.getElementById('p-note').innerText = document.getElementById('specialNote').value || "-";
->>>>>>> 117e5b916a8b835f2529f8bbb9379cdbe90bbf20
-
-        const total = parseFloat(document.getElementById('totalAmt').value) || 0;
-        const advance = parseFloat(document.getElementById('advanceAmt').value) || 0;
-        const balance = total - advance;
-
-<<<<<<< HEAD
-        document.getElementById('p-total').innerText = "₹ " + total.toLocaleString('en-IN');
-
-=======
-        document.getElementById('p-total').innerText = "₹ " + total;
-        
->>>>>>> 117e5b916a8b835f2529f8bbb9379cdbe90bbf20
-        const advRow = document.getElementById('advance-row');
-        const balLabel = document.getElementById('p-balance-label');
-        const balVal = document.getElementById('p-balance');
-
-        if (advance === 0 && total > 0) {
-            advRow.style.display = 'none';
-<<<<<<< HEAD
-            balLabel.innerText = "Full Payment Due";
-            balLabel.style.color = "var(--navy)";
-            balVal.innerText = "₹ " + total.toLocaleString('en-IN');
-            balVal.style.color = "var(--navy)";
-        } else if (advance > 0 && balance === 0) {
-            advRow.style.display = 'flex';
-            document.getElementById('p-advance').innerText = "₹ " + advance.toLocaleString('en-IN');
-            balLabel.innerText = "✓ Fully Paid";
-=======
-            balLabel.innerText = "Full Payment Paid";
->>>>>>> 117e5b916a8b835f2529f8bbb9379cdbe90bbf20
-            balLabel.style.color = "#27ae60";
-            balVal.innerText = "✓";
-            balVal.style.color = "#27ae60";
-        } else {
-            advRow.style.display = 'flex';
-<<<<<<< HEAD
-            document.getElementById('p-advance').innerText = "₹ " + advance.toLocaleString('en-IN');
-            balLabel.innerText = "Balance to Pay";
-            balLabel.style.color = "var(--navy)";
-            balVal.innerText = "₹ " + balance.toLocaleString('en-IN');
-            balVal.style.color = "var(--navy)";
-        }
-    }
-
-    window.onload = function () {
-=======
-            document.getElementById('p-advance').innerText = "₹ " + advance;
-            balLabel.innerText = "Balance to Pay";
-            balLabel.style.color = "var(--residency-blue)";
-            balVal.innerText = "₹ " + balance;
-            balVal.style.color = "var(--residency-blue)";
-        }
-    }
-
-    window.onload = function() {
->>>>>>> 117e5b916a8b835f2529f8bbb9379cdbe90bbf20
-        const today = new Date().toISOString().split('T')[0];
-        document.getElementById('checkInDate').value = today;
-        document.getElementById('checkOutDate').value = today;
-        setNextBookingID();
-        updatePreview();
+    const opt = {
+      margin: 0,
+      filename: 'Ronazio_Voucher_' + (document.getElementById('guestName').value || 'Guest') + '.pdf',
+      image: { type: 'jpeg', quality: 1 },
+      html2canvas: { scale: 3, useCORS: true, width: 595, scrollY: 0, scrollX: 0 },
+      jsPDF: { unit: 'px', format: [595, 842], orientation: 'portrait' }
     };
 
-    function generatePDF() {
-        updatePreview();
-<<<<<<< HEAD
-
-        const el = document.getElementById('pdf-template');
-
-        // Temporarily remove mobile scale for clean render
-        const prevTransform = el.style.transform;
-        el.style.transform = 'none';
-
-        const opt = {
-            margin: 0,
-            filename: 'Ronazio_Voucher_' + (document.getElementById('guestName').value || 'Booking') + '.pdf',
-            image: { type: 'jpeg', quality: 1 },
-            html2canvas: {
-                scale: 3,
-                useCORS: true,
-                width: 595,
-                scrollY: 0,
-                scrollX: 0
-            },
-            jsPDF: {
-                unit: 'px',
-                format: [595, 842],
-                orientation: 'portrait'
-            }
-        };
-
-        html2pdf().set(opt).from(el).save().then(() => {
-            el.style.transform = prevTransform;
-=======
-        const element = document.getElementById('pdf-template');
-        window.scrollTo(0,0);
-        
-        const opt = {
-            margin: 0,
-            filename: 'Rainbow_Voucher_' + (document.getElementById('guestName').value || 'Booking') + '.pdf',
-            image: { type: 'jpeg', quality: 1 },
-            html2canvas: { scale: 3, useCORS: true, width: 595, scrollY: 0, scrollX: 0 },
-            jsPDF: { unit: 'px', format: [595, 842], orientation: 'portrait' }
-        };
-
-        html2pdf().set(opt).from(element).save().then(() => {
->>>>>>> 117e5b916a8b835f2529f8bbb9379cdbe90bbf20
-            incrementBookingID();
-            setNextBookingID();
-        });
-    }
-
-    document.querySelectorAll('input, select, textarea').forEach(el => {
-        el.addEventListener('input', updatePreview);
+    html2pdf().set(opt).from(el).save().then(() => {
+      bumpID();
+      setNextID();
     });
+  }
+
+  // ── Init ──
+  window.onload = function () {
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('checkInDate').value  = today;
+    document.getElementById('checkOutDate').value = today;
+    setNextID();
+    updatePreview();
+  };
+
+  document.querySelectorAll('input, select, textarea').forEach(el => {
+    el.addEventListener('input', updatePreview);
+    el.addEventListener('change', updatePreview);
+  });
 </script>
 </body>
-<<<<<<< HEAD
 </html>
-=======
-</html>
-
-
->>>>>>> 117e5b916a8b835f2529f8bbb9379cdbe90bbf20
